@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.synctex.gz
+classification.log
+/build/

@@ -1,0 +1,5 @@
+{
+  "checks": [
+    {"run": "replay.py", "timeout_seconds": 45}
+  ]
+}

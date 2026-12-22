@@ -1,0 +1,36 @@
+name: Verify the classification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check files and replay without a compiler
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          python3 -BOS replay.py
+      - name: Recompute the section census and subset types
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -BO verify.py | diff -u verify.log -
+          python3 -BO distribution.py | diff -u distribution.csv -
+      - name: Exhaust all extensions and cross-check large intersections
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -BO search.py --jobs 2
+          python3 -BO distribution.py --direct

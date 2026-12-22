@@ -1,0 +1,19 @@
+enumerate         11_0  EXHAUSTED   0     430099
+enumerate_affine  11_0  EXHAUSTED   0     438625
+enumerate         10_0  EXHAUSTED   0    9169786
+enumerate_affine  10_0  EXHAUSTED   0    9292368
+enumerate         10_1  EXHAUSTED   0    8996517
+enumerate_affine  10_1  EXHAUSTED   0    8995083
+enumerate         10_3  EXHAUSTED   0    8510544
+enumerate_affine  10_3  EXHAUSTED   0    8495944
+enumerate         10_12 EXHAUSTED   0    7562378
+enumerate_affine  10_12 EXHAUSTED   0    7629634
+enumerate         9_0   EXHAUSTED 108  192677909
+enumerate_affine  9_0   EXHAUSTED 108  191599680
+enumerate         9_4   EXHAUSTED 108  159536282
+enumerate_affine  9_4   EXHAUSTED 108  165368620
+enumerate         9_6   EXHAUSTED 576  157216421
+enumerate_affine  9_6   EXHAUSTED 576  162627311
+enumerate         9_14  EXHAUSTED   0  226097212
+enumerate_affine  9_14  EXHAUSTED   0  226402733
+Two independent searches agree with every reference row.

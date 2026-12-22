@@ -1,0 +1,704 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximum four-general sets in PG(5,4) and six-point exchanges},pdfauthor={Bernardo Quintero},pdfsubject={Finite geometry and coding theory},pdfkeywords={four-general sets, quaternary linear codes, exchange graphs}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\printdoi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PGamL}{\mathrm{P\Gamma L}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\St}{\mathrm{Stab}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{\bfseries Maximum four-general sets in \(\PG(5,4)\)\\and six-point exchanges}
+\author{\href{https://orcid.org/0009-0001-4667-150X}{Bernardo Quintero}}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+There are two ways, up to projective equivalence, to choose 21 points in
+\(\PG(5,4)\) with no four in a plane. One is transitive and the other
+has a distinguished triangle. We give a finite classification by counting
+normalizations of hyperplane sections. A second count determines how the
+maximum sets intersect. Replacing six points at a time suffices to pass
+between any two maximum sets, and five never suffice for a single move.
+We describe the small grids that make these exchanges possible.
+\end{abstract}
+\begin{quote}\small
+\emph{2020 Mathematics Subject Classification.} 51E22, 94B05, 05C25.\\
+\emph{Keywords.} Four-general sets, quaternary linear codes, exchange graphs.
+\end{quote}
+
+\section{Which sets attain the maximum?}
+
+How many ways can one choose 21 points in \(\PG(5,4)\) with no four
+in a plane? Given one such set, how many points must we change to
+obtain another?
+
+A set of at least four points is \emph{four-general} if every four
+distinct points have linearly independent representatives. We deduce
+the spanning property for sets of size 21 in Section~\ref{sections}.
+A four-general set is \emph{complete} if no point can be added to it.
+We classify the sets under the projective semilinear group
+\(G=\PGamL(6,4)\) and its linear subgroup. When we count intersections
+we work with actual point sets, before any change of coordinates.
+
+Pavese~\cite[\S4.2, Theorem~4.6]{P} gives a complete 21-point
+example. Feulner~\cite[Theorem~3]{F} excludes a quaternary
+\([22,16,5]\) code. This proves optimality, since the columns of
+any 22-point example would form a parity-check matrix of rank six
+with every four columns independent and some five dependent
+(Section~\ref{sections}). Zhang~\cite{Z} also gives an upper bound
+of 21. Lu, Yang, Fu and Song~\cite[\S8, p.~14]{LYFS} ask for a
+classification of the complete 21-point sets. They give the order
+of the linear stabilizer of Pavese's example in Remark~7.4.
+
+\begin{theorem}\label{class}
+The 21-point four-general sets in \(\PG(5,4)\) form two orbits \(A,B\)
+under \(\PGL(6,4)\), and the same two orbits under \(G\).
+Their stabilizers in \(G\) and the corresponding point orbits are
+\[
+\begin{array}{cccc}
+\toprule
+ & \St_G & |\St_{\PGL(6,4)}| & \text{point orbit sizes}\\ \midrule
+ A&C_3\times S_3&9&3,18\\
+ B&\mathrm{AGL}(1,7)\times S_3&126&21\\
+\bottomrule
+\end{array}
+\]
+Both sets are complete. The second orbit contains Pavese's example.
+\end{theorem}
+
+Equivalently, Theorem~\ref{class} classifies linear
+\([21,15,5]_4\) codes up to monomial equivalence, with the same
+answer if field automorphisms are allowed. Indeed, row operations on
+a parity-check matrix change its basis, while column permutations and
+nonzero column scalings leave the projective set unchanged. Dually we
+classify projective \([21,6]_4\) codes of dual distance at least five.
+An unrestricted classification of \([21,6,12]_4\) codes would be a
+different problem.
+
+A set of 21 points might have many descriptions by a hyperplane
+section. We recover the multiplicity of each description by marking a
+five-point circuit in the section. This lets us prove completeness of
+the list by a single integer identity. Sections~\ref{sections} and
+\ref{mass} give the count. Section~\ref{distribution} turns to
+intersections, and Sections~\ref{exchanges} and \ref{within} describe
+the resulting moves.
+
+\subsection*{Two models}
+
+Use column coordinates \((a_0,a_1,a_2;b_0,b_1,b_2)\) and write
+\(\omega^2+\omega+1=0\). Let \(X\) act on both triples by
+\((u,v,s)\mapsto(\omega s,u,v)\), and let \(Z\) act on each by
+\((u,v,s)\mapsto(u,\omega v,\omega^2s)\). Put
+\[
+ p=(1,0,0;1,1,1),\qquad r=(\omega,\omega,1;1,1,1).
+\]
+A representative of \(A\) consists of the first three coordinate
+points and
+\[
+ \{[X^i Z^j p],[X^i Z^j r]:0\le i,j<3\}.
+\]
+The two nine-point \(\la X,Z\ra\)-orbits are distinguished by the
+number of nonzero entries in the first triple. They merge under the
+full semilinear stabilizer. Although \(X,Z\) commute projectively,
+\(ZX=\omega XZ\), so no rescaling makes the two lifts commute.
+For \(B\), view \(\F_{64}^2\) as a six-dimensional \(\F_4\)-space
+and take the points \([x,x^{-2}]\) for \(x\ne0\). Replacing \(x\)
+by a nonzero \(\F_4\)-multiple gives the same point.
+
+Here and below our computations use digits \(0,1,2,3\) for
+\(0,1,\omega,\omega^2\), respectively. A vector with digits \(d_i\)
+is recorded as \(\sum_{i=0}^5 d_i4^i\). The first nonzero digit of a
+projective representative is 1. The following two standard representatives
+will also be denoted by \(A,B\) when the distinction from their orbits
+is clear. Each row extends the common list
+\[
+ 1,\ 4,\ 16,\ 64,\ 85,\ 256,\ 329,\ 829,\ 1024,\ 2225.
+\]
+\begin{align*}
+ A:\quad &356,\ 1049,\ 1204,\ 1669,\ 1860,\ 1949,\ 2625,\ 2937,\ 2960,\ 3545,\ 3757,\\
+ B:\quad &993,\ 1429,\ 1524,\ 1721,\ 1801,\ 1873,\ 2685,\ 2693,\ 3129,\ 3357,\ 3497.
+\end{align*}
+The columns \(3707,1475,48,2455,3685,2339\) take the first model to
+the standard \(A\). The columns \(65,3247,2509,783,3324,891\) take
+the standard \(B\) to the second model. Thus the two changes of basis
+go in opposite directions. We use the basis \(1,z,z^2\) in each
+copy of \(\F_{64}\), where \(z^3+z+1=0\). The cubic has no root
+in \(\F_4\).
+
+The first formula works over any field containing a primitive cube
+root of unity. In \(\mathbb Z[\omega]\) take, for each four-subset,
+the first coordinate minor of order four in lexicographic row order
+whose norm belongs to \(\{1,3,9,27,81\}\). The counts obtained by
+\texttt{model.py} are \(1233,2679,1572,450,51\), totaling
+\(\binom{21}4\).
+The norm of \(a+b\omega\) is \(a^2-ab+b^2\). Such a minor remains
+nonzero under every specialization in characteristic different from
+three. The three last-coordinate triples of \(Z^jp\) form a Vandermonde
+matrix, so the set spans. This observation concerns independence and
+does not assert maximality over other fields.
+
+\subsection*{The classical code and a way to tell the two sets apart}
+
+The quaternary
+constacyclic families of distance five go back to Gevorkyan,
+Avetisyan and Tigranyan~\cite{GAT} and Dumer and
+Zinov'ev~\cite{DZ}. The even-parameter family has length
+\((2^m-1)/3\) and redundancy \(m\)~\cite{SS}. Here \(m=6\).
+Kschischang and Pasupathy~\cite[\S II]{KP} tabulated the best
+quaternary constacyclic codes up to length 50. We identify \(B\)
+directly with the code listed under KPm by Grassl~\cite{Gr}, independently
+of Theorem~\ref{class}.
+
+Put \(\alpha=z+\omega\). Since \(\alpha^{21}=\omega\) and
+\(\alpha^9=1+z+z^2\ne1\), the order of \(\alpha\) is 63. The
+generator in the table is
+\[
+  g(T)=T^6+\omega^2T^5+T^4+\omega^2T^2+T+\omega^2 .
+\]
+Its roots are \(\alpha^a\) for
+\(a\in I=\{1,4,16,-2,-8,-32\}\), as one checks by substitution
+at \(\alpha\) and \(\alpha^{-2}\) and taking fourth powers.
+All six are roots of \(T^{21}-\omega\). The check columns
+\((\alpha^j,\alpha^{-2j})\), \(0\le j<21\), represent \(B\).
+A word \((c_j)\) lies in the kernel precisely when
+\(\sum_j c_j T^j\) vanishes at \(\alpha\) and \(\alpha^{-2}\),
+or equivalently is divisible by \(g\).
+
+There is a short way to distinguish the two models even before
+enumerating sections. Write \(C\) for the matrix of 21 columns and
+\(C^{(2)}\) for its entrywise square. The rank of
+\(C(C^{(2)})^{\mathsf T}\) is invariant under \(G\), since each
+nonzero column scale has cube one. In the first model this product
+is \(\operatorname{diag}(I_3,0)\). Indeed, summing over \(j\) kills
+terms with different coordinate indices modulo three. Summing over
+\(i\) then gives the same \(2\times2\) block at each index. The
+vectors \(p,r\) each contribute the all-ones block, so only the
+three coordinate points remain.
+
+In the second model extend scalars to \(\F_{64}\) and replace
+the three coordinate rows of each field element \(u\) by the rows
+for \(u,u^4,u^{16}\). This change of basis is invertible since the
+three conjugates of \(z\) are distinct. The entry at \(a,b\in I\)
+of the resulting product is
+\(\sum_{j=0}^{20}\alpha^{j(a+2b)}\). It is one if
+\(a\equiv-2b\bmod 63\) and zero otherwise, by the geometric sum.
+Since multiplication by \(-2\) permutes \(I\) modulo 63, this
+matrix has rank six. Thus the two six-dimensional row codes have
+Hermitian hull dimensions three and zero, respectively.
+
+\section{Reducing to nine sections}\label{sections}
+
+A solid contains at most five points of a four-general set.
+If there were six, use four of them as coordinate points.
+The last two would have no zero entries, and their coordinatewise
+ratios would have to be distinct. An equality of two ratios would
+put those two points and the other two coordinate points in a plane.
+There are only three nonzero scalars.
+
+Call five dependent points a \emph{circuit}. In a hyperplane
+\(\PG(4,4)\), every four-general set of size at least seven contains
+a circuit. Otherwise any five points form a basis and the same ratio
+argument with five coordinates applies to the next two points. After
+a change of coordinates the circuit and one further point are
+\[
+    F=\{e_0,e_1,e_2,e_3,e_0+e_1+e_2+e_3\},\qquad e_4.
+\]
+The further point lies outside the solid of \(F\) by the solid bound.
+Here \(e_i\) denotes the \(i\)th coordinate point.
+
+\begin{lemma}\label{small}
+The numbers of four-general point sets in \(\PG(4,4)\) containing
+\(F\cup\{e_4\}\), in sizes \(6,7,\ldots,12\), are
+\[
+      1,\quad150,\quad5220,\quad39\,720,\quad42\,660,\quad2160,\quad0 .
+\]
+\end{lemma}
+\begin{proof}[Finite computation]
+For a set of \(h\) columns mark the sums supported on at most two
+columns, allowing all nonzero coefficients. All
+\(1+3h+9\binom h2\) expressions, including zero, must have distinct
+values. Indeed, a collision gives a dependence, and every dependence on
+at most four columns splits into a collision. Starting with the six
+fixed columns, try successive columns in increasing order, inserting
+only the sums involving the new column. Undo these insertions on
+return. The solid bound restricts the extra columns to those with
+last coordinate nonzero. There are 150 possible first additions.
+The recursion in \texttt{classify\_independent.cpp} gives the stated
+counts and saves the lists for sizes at least nine. In particular the
+largest hyperplane section in the ambient problem has size at most 11.
+\end{proof}
+
+A 21-point four-general set in \(\PG(5,4)\) must contain a circuit.
+Otherwise projecting from one of the points would give twenty
+four-general points in \(\PG(4,4)\). A dependence after projection
+would lift to one on at most five points. The five hyperplanes on
+the solid of a circuit partition the sixteen outside points among them.
+At least one contains four or more of these points. We can therefore
+start with a hyperplane section of size \(h\in\{9,10,11\}\).
+
+\subsection*{Which anchored sections are equivalent?}
+
+Take each circuit in a section, order its five points, and choose any
+sixth point of the section. Normalize the ordered circuit to the displayed
+frame and the sixth point to \(e_4\). For a fixed field automorphism the
+map on the solid is unique up to a common scalar. The image of the sixth
+vector has three possible relative scales. Both field automorphisms are
+allowed. Conversely every equivalence to an anchored section occurs this
+way by taking preimages of the six anchors.
+
+The function \texttt{normalizations} in \texttt{geometry.py} generates
+these images. The sets
+generated by the nine representatives in \texttt{sections.json} are
+disjoint and exhaust the lists in Lemma~\ref{small}. The second column
+below counts circuits in one section. The third counts distinct anchored
+sections in its orbit.
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Section & Circuits & Anchored & Extensions per section & Product\\
+\midrule
+\(11_0\)&55&2160&0&0\\
+\(10_0\)&30&\(13\,500\)&0&0\\
+\(10_1\)&30&\(10\,800\)&0&0\\
+\(10_3\)&31&\(11\,160\)&0&0\\
+\(10_{12}\)&32&7200&0&0\\
+\(9_0\)&15&\(21\,600\)&108&\(2\,332\,800\)\\
+\(9_4\)&16&\(11\,520\)&108&\(1\,244\,160\)\\
+\(9_6\)&16&5760&576&\(3\,317\,760\)\\
+\(9_{14}\)&14&840&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Extending a section}
+
+Fix the hyperplane \(H_0=\{x_5=0\}\) and put one outside point at
+\(e_5\). Any equivalence of sections extends to the ambient space while
+fixing \(e_5\). We count actual sets, with no quotient in this step.
+Starting from the \(h+1\) fixed points we seek \(20-h\) further points
+off \(H_0\). First remove points in planes through three fixed points.
+Join two surviving candidates when no plane contains both and two fixed
+points. At each step keep only adjacent candidates. Whenever three new
+points and one fixed point would be coplanar, selecting the first two
+excludes the third. Selecting three new points also excludes the plane
+they span. These are all ways a dependence can first arise.
+
+For clarity, the second implementation uses affine columns \((u,1)\)
+with \(u\in\F_4^5\). Let \(D_i\) consist of all sums supported on at
+most \(i\) section columns. The fixed affine point is the origin.
+A new point must lie outside \(D_2\). For two new points \(u,v\)
+we require \(u+v\notin D_2\) and \(u+\alpha v\notin D_1\) for
+\(\alpha=\omega,\omega^2\). With \(u,v\) chosen and a third candidate
+\(w\), exclude the span of \(u,v\) and the four cosets
+\[
+     \alpha u+(1-\alpha)v+D_1,\qquad \alpha\in\F_4 .
+\]
+These tests follow by setting the last coordinate of a linear relation
+equal to zero. Four new affine points must avoid an affine plane.
+
+Both searches use a proper coloring of the candidate graph. Order
+vertices by increasing color and branch in reverse order. A clique in a
+remaining prefix has at most as many members as colors in that prefix,
+so a prefix below the target can be discarded. Each possible extension
+has a unique last member in the order. There is no random cutoff.
+
+We first exclude sizes 11 and 10 without restricting any other section.
+Only then, for size nine, do we forbid a tenth point in any hyperplane.
+This order matters. The driver \texttt{search.py} runs
+\texttt{enumerate.cpp} and \texttt{enumerate\_affine.cpp}. They give
+identical sorted lists of extensions, including all empty lists, for
+each of the nine inputs.
+The last two columns in the table give a total of
+\[
+                         N=6\,894\,720
+\]
+sets containing \(F\), \(e_4\) and \(e_5\) and meeting \(H_0\) in
+nine points.
+
+\section{Counting markings}\label{mass}
+\begin{proof}[Proof of Theorem~\ref{class}]
+The standard representatives have 72 and 63 sections of size nine,
+respectively. This gives a second way to distinguish their orbits.
+To bound a stabilizer using only the incidence of these sections,
+distinguish the point labeled 1
+in \(A\), or the ordered pair \(1,4\) in \(B\). In \(A\) there are 18
+possible images of the point incident with 31 sections. In \(B\)
+there are 252 possible images of the ordered pair lying together in
+11 sections.
+
+Give the marked points individual colors and the remaining points one
+common color. Replace each point's color by its old color together with
+the multiset, over sections through the point, of their multisets of
+point colors. The first two rounds produce 9 and 21 colors for \(A\),
+and 12 and 21 for \(B\). Thus an automorphism fixing the marks fixes
+the entire configuration pointwise. It is the identity in \(G\).
+Indeed, fixing the coordinate points leaves a diagonal map followed by
+a field automorphism. Fixing 85 equalizes the first four diagonal entries.
+The point 329, with digits \((1,2,0,1,1,0)\), forces trivial field
+action and equalizes the fifth entry. A further point with both last
+coordinate and some earlier coordinate nonzero equalizes the last.
+
+The matrices in \texttt{classes.json} reach both upper bounds. The
+permutation tests in \texttt{verify.py} check commuting direct factors.
+One factor is \(S_3\) in each example, generated by an element of order
+three and a semilinear involution inverting it. The other factor in
+\(A\) is cyclic of order three. In \(B\) it has generators \(a,b\) of
+orders seven and six satisfying \(bab^{-1}=a^3\). Since 3 generates
+the units modulo 7, this is the affine action of the multiplicative
+group on the translations of \(\F_7\). These presentations bound
+the orders by 18 and 252 respectively. Enumeration of the
+generated permutations attains these orders. In each group half the
+elements are linear, so neither orbit splits under the linear subgroup.
+
+For a configuration \(Y\) let \(c(Y)\) count pairs consisting of a
+nine-point section and a circuit in that section. Order the circuit,
+choose one further point inside the section and one outside. There are
+\(5!\cdot4\cdot12\,c(Y)\) markings. Each can be sent to the fixed
+anchors by exactly \(2\cdot3^2\) projective semilinear maps. The factor
+two chooses a field map, and the two remaining vector scales are
+independent. Conversely, a map giving an anchored image meeting
+\(H_0\) in exactly nine points determines the marking by pullback.
+Every such image is counted
+\(|\St_G(Y)|\) times. Directly counting circuits in the two examples gives
+\[
+ 5!\cdot4\cdot12\cdot18
+   \left(\frac{1125}{18}+\frac{1008}{252}\right)
+   =6\,480\,000+414\,720=N.
+\]
+Every orbit contributes positively, proving that the two examples
+exhaust the possibilities. Finally, count the planes spanned by triples
+through each exterior point. The minima are 5 and 8. Hence neither
+example extends.
+\end{proof}
+
+\section{Intersections of maximum sets}\label{distribution}
+
+How much of a maximum set determines the rest? For a fixed set of
+type \(a\), let \(n_i(a,b)\) be the number of distinct sets of
+type \(b\) meeting it in \(i\) points.
+
+\begin{theorem}\label{overlap}
+The upper end of the intersection distribution is
+\[
+\begin{array}{crrrr}
+ \toprule
+ i&A,A&A,B&B,A&B,B\\\midrule
+ 12&8174&621&8694&910\\
+ 13&480&18&252&0\\
+ 14&54&0&0&0\\
+ 15&9&3&42&0\\
+ 16\text{--}20&0&0&0&0\\
+ 21&1&0&0&1\\\bottomrule
+\end{array}
+\]
+In particular every sixteen points of a maximum set determine it
+uniquely. The full table is in \texttt{distribution.csv}.
+\end{theorem}
+\begin{proof}
+Classify the nonempty subsets of the two representatives by
+semilinear projective equivalence in their spans. For each type \(D\)
+write \(f_a(D)\) for its number of occurrences in representative \(a\),
+\(r(D)\) for the vector rank and \(h(D)\) for its stabilizer order
+in that span. Include the field automorphism flag even in rank one,
+where it acts trivially on the point.
+
+Put \(M_0=|G|=\tfrac23\prod_{j=0}^5(4^6-4^j)\). For \(k>0\) set
+\[
+ M_k(a,b)=\sum_{|D|=k} f_a(D)f_b(D)h(D)
+                   \prod_{j=r(D)}^5(4^6-4^j).
+\]
+For a prescribed pair of subsets of type \(D\), there are \(h(D)\)
+maps of their spans taking one to the other, hence \(3h(D)\)
+semilinear lifts. Each further basis vector can go to any vector
+outside the span already chosen. Passing to projective maps then
+divides the count by \(|\F_4^*|=3\), giving the displayed factor.
+Therefore \(M_k\) counts the
+\(k\)-subsets of an intersection summed over all group elements taking
+\(b\) to an image. Binomial inversion yields
+\[
+ n_i(a,b)=\frac{1}{|\St_G(b)|}
+           \sum_{k=i}^{21}(-1)^{k-i}\binom{k}{i}M_k(a,b).
+\]
+The denominator belongs to the moving set.
+
+Here is the recursion for the type table in
+\texttt{intersections.cpp}. Independent sets of rank \(r\) form one
+type with order \(2r!\,3^{r-1}\). For a dependent set some deletion
+has full rank in its span. Choose the first such deletion type in a
+fixed order. For every deletion of this type transport the remaining
+points to the stored representative, then place the deleted point in
+its orbit under the representative's stabilizer. For each parent
+type we label an orbit by the integer encoding of its first queried
+point and retain that label throughout the run. Take the least label
+among the eligible deletions. The pair of choices is then invariant
+under equivalence.
+Conversely, agreeing choices transport the whole sets to the same
+representative.
+
+To recover the stabilizer, retain one transport \(R_j\) for each
+deletion giving both choices, sending the deleted point to the same
+point \(v\). For a fixed \(R_0\), the maps \(hR_jR_0^{-1}\), as
+\(h\) ranges over the parent stabilizer fixing \(v\), form the
+stabilizer of the stored child representative. The preimage of
+\(v\) determines \(j\), so the lists are
+disjoint. This completes the induction. There are \(53\,797\) nonempty
+types across both representatives. All subset totals and the inverted
+moments are checked by \texttt{distribution.py}.
+
+For a second check, \texttt{extensions.cpp} takes each
+\(i\)-subset of one representative up to its stabilizer,
+\(12\le i\le20\). Complete
+the subset using only points outside that representative. The same
+plane test and coloring bound apply. Distinguish the resulting sets
+by their numbers of nine-point sections and weight by the size of the
+initial subset orbit. Each target has a unique intersection with the
+source. This independent count gives all four columns of the table.
+\end{proof}
+
+\section{Six-point exchanges}\label{exchanges}
+
+An exchange replaces exactly six points of a maximum set and keeps
+the result four-general. A \emph{mixed} exchange changes its type.
+Theorem~\ref{overlap} shows that no smaller change is possible.
+
+\begin{theorem}\label{connected}
+The mixed exchange graph on actual maximum sets is connected.
+Its degrees on \(A\) and \(B\) are 3 and 42. Identifying \(A\)-vertices
+with the same neighborhood gives the incidence graph of a linear
+3-uniform hypergraph of degree 14 on the \(B\)-vertices. Every
+identified class has three members.
+\end{theorem}
+\begin{proof}
+Take the standard \(A\) and the image \(B'\) of the standard \(B\)
+by coordinate squaring followed by the matrix with columns
+\[
+               2264,\ 696,\ 2,\ 3707,\ 1024,\ 278 .
+\]
+Their intersection has size 15. Let \(K,J\) be the respective
+stabilizers in \(G\). The orbits \(KB'\) and \(JA\) have sizes
+3 and 42. By Theorem~\ref{overlap} these are all their mixed neighbors.
+
+The subgroup generated by \(K,J\) preserves the connected component
+of this edge. To check it is all of \(G\), stabilize in turn the six
+coordinate points, their sum and the point labeled 9.
+The successive orbit lengths found are
+\[
+            1365,\ 1364,\ 1360,\ 1344,\ 1280,\ 1024,\ 243,\ 2 .
+\]
+Their product equals \(|G|\). Lower bounds on these lengths suffice.
+Indeed, at each step the program records a transport \(g_u\) from the
+current point to each point \(u\) reached. For a generator \(s\), the
+map \(g_{su}^{-1}s g_u\) fixes the current point and all preceding
+ones. Even a subset of these maps gives a valid lower bound at the
+next step. This verifies generation, and the component contains both
+full orbits.
+
+Starting at \(A\), the \(3\cdot41\) nonreturning mixed two-step walks
+have 117 endpoints reached once and two reached three times. The latter
+two have exactly the same three neighbors as \(A\). Starting at \(B'\),
+the \(42\cdot2\) walks have 28 endpoints, each reached three times.
+These counts are obtained by transporting the two neighbor lists by
+one stabilizer element per orbit image. Thus the three copies of a
+neighborhood account for every common neighbor of any two of its
+\(B\)-vertices. Distinct resulting triples share at most one vertex,
+and the degree is \(42/3=14\).
+\end{proof}
+
+\begin{corollary}\label{fifteen}
+Every fifteen-point subset is contained in at most two maximum sets.
+\end{corollary}
+\begin{proof}
+For the standard \(A\), the collineation with columns
+\(555,64,2625,4,2367,2069\) gives a same-type neighbor. Its \(K\)-orbit
+has size nine, completing the list of twelve neighbors. The 42
+neighbors of \(B'\) are all mixed. Within either list any two distinct
+members meet in at most twelve points, by direct intersection of the
+listed images. Three different completions would form a triangle in
+the exchange graph.
+\end{proof}
+
+\subsection*{What a mixed exchange changes}
+
+Each triple in Theorem~\ref{connected} gives three \(B\)-sets and
+three \(A\)-sets. Their union \(U\) has size 30 and their common
+intersection \(T\) has size three. Arrange the remaining 27 points
+in a \(3\times3\) array of triples. The three \(A\)-sets omit one row
+each, and the three \(B\)-sets omit one column each. Indeed, compute
+the unions and intersections of the two triples of sets at the fixed
+edge above. Both unions are \(U\), both intersections are \(T\), and
+each omitted row meets each omitted column in three points.
+The mixed edges form one orbit, so this description holds throughout.
+
+Exactly six maximum sets lie in \(U\). A maximum set in \(U\)
+meets the three \(B\)-sets in \(U\) in at least \(2\cdot21=42\)
+points counted with multiplicity, since each point occurs at least
+twice. By Theorem~\ref{overlap}, a fourth \(B\)-set would give at
+most \(3\cdot12=36\). A further \(A\)-set would meet at least two
+of the three in 15 points,
+since \(15+13+13<42\) and 14 is absent from the mixed column.
+Theorem~\ref{connected} already accounts for all their common neighbors.
+
+There is also a local check that does not use the intersection table.
+The 27 points outside \(T\) are partitioned by nine collinear triples.
+A maximum set in \(U\) must omit one point of each and keep \(T\).
+Among the 27 points, 18 further noncollinear triples span planes
+meeting \(T\). Each such triple must also lose a point. Of the
+\(3^9\) possible choices exactly the six row and column deletions
+meet all these constraints. Finally the 14 grids through a given
+\(B\)-set meet pairwise in that set. Their cores comprise seven
+distinct triples partitioning the \(B\)-set. Each core occurs
+\(14/7=2\) times. Indeed, \(J\) is transitive on the grids through
+\(B'\) and each grid determines its core as the intersection of
+its six maximum sets.
+The seven planes spanned by the triples are pairwise disjoint.
+All these small incidence checks are in \texttt{exchanges.py}.
+
+\section{Exchanges within a single orbit}\label{within}
+
+The transitive sets have no same-type exchanges. For the other orbit
+the mixed moves are essential to travel between components.
+
+\begin{theorem}\label{aonly}
+The graph of six-point exchanges restricted to \(A\) has
+\(1\,225\,145\,585\,664\,000\) components. Each is a bipartite
+9-regular graph on \(98\,304\) vertices, of diameter 12.
+\end{theorem}
+\begin{proof}
+Write \(g\) for the linear map in Corollary~\ref{fifteen}. A component
+is an orbit of \(H=\la K,g\ra\). Indeed, the neighbors of \(hA\)
+are \(hkgA\) for \(k\in K\). Right multiplication by \(K\) does not
+change the current set, and positive powers of \(g\) include its
+inverse since the group is finite.
+
+In the coordinates of the first model every generator preserves
+the first coordinate plane. Retain its field automorphism and the two
+diagonal blocks of its upper block triangular matrix, taken up to
+a \emph{single common} nonzero scalar. This defines a homomorphism
+\(\pi\) whose kernel consists of translations
+\[
+          (u,v)\longmapsto (u+Dv,v),\qquad D\in\F_4^{3\times3}.
+\]
+Here only the matrices \(D\) that occur in \(H\) are allowed. They
+add as binary vectors of length 18.
+
+The following gives details of the small calculation in
+\texttt{components.py}. Generate the image, retaining a lift \(h_i\)
+for every element \(i\) of the image. For every generator \(s\) form
+\[
+        h_{\pi(s)i}^{-1}s h_i .
+\]
+These translations generate the kernel. Take \(h_1=1\).
+Positive words suffice since the group is finite.
+Factor a word from right to left, replacing each partial product by
+its chosen lift followed on the right by a kernel element. The next
+step multiplies the latter on the left by the displayed translation.
+Words of trivial projection finish with the identity lift.
+
+The image has 108 elements and the kernel has binary dimension 14.
+The projection is injective on \(K\). Thus the component order is
+\(108\cdot 2^{14}/18=98\,304\), and there are
+\(|G|/(108\cdot 2^{14})\) components. For the distance calculation take
+six representatives \(r_i\) of the left cosets of \(\pi(K)\) in \(\pi(H)\),
+lifted to \(H\). Every vertex of the component has a unique expression
+\(t r_i A\), with \(t\) in the kernel. Reduce each \(r_i k g\) to
+\(t' r_j k'\) with \(k'\in K\). The corresponding neighbor is
+\((t+t') r_j A\). Keeping the nine distinct moves at each state gives
+three moves to each adjacent state of a \(K_{3,3}\) on the six
+states. Its two-coloring pulls back to a two-coloring of the component.
+A breadth-first search gives the following level sizes from one vertex.
+\[
+\begin{array}{crrrrrrr}
+\toprule
+\text{distance}&0&1&2&3&4&5&6\\ \midrule
+\text{size}&1&9&63&408&1944&7119&16\,467\\[2pt]
+\text{distance}&7&8&9&10&11&12\\ \hline
+\text{size}&26\,307&26\,577&15\,264&4097&45&3\\
+\bottomrule
+\end{array}
+\]
+Transitivity of the component gives the diameter. A separate search
+in \texttt{walk.py} visits the actual 21-point sets, starting at
+\(A\) and transporting its nine neighbors along each new path. It
+gives the same levels without using the quotient or its order.
+\end{proof}
+
+\section*{Verification and scope}
+The proofs use exact finite computations. In the accompanying
+repository\footnote{\url{https://github.com/king-tero/pg54-four-general-classification}}
+\texttt{replay.py} repeats the section census and checks the witnesses
+and the accounting using the saved extensions and subset types.
+It does not check exhaustion of those lists. To regenerate the
+extensions run \texttt{search.py}, and to reconstruct the subset
+types run \texttt{distribution.py}. Its \texttt{--direct} option
+also recomputes the large intersections by a second method.
+The results have not been formalized in a proof assistant.
+
+\paragraph{Disclosure.} AI assisted the research, implementation and writing.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{DZ} I.~I. Dumer and V.~A. Zinov'ev,
+Some new maximal codes over \(GF(4)\),
+\emph{Probl. Peredachi Inf.} \textbf{14} (1978), no.~3, 24--34
+(in Russian). English translation in \emph{Problems Inform.
+Transmission} \textbf{14} (1978), no.~3, 174--181.
+\url{https://www.mathnet.ru/eng/ppi1543}.
+
+\bibitem{F} T.~Feulner,
+\doi{10.1007/s10623-012-9700-8}{Classification and nonexistence results
+for linear codes with prescribed minimum distances},
+\emph{Des. Codes Cryptogr.} \textbf{70} (2014), nos.~1--2, 127--138.
+\printdoi{10.1007/s10623-012-9700-8}.
+\href{https://www.algorithm.uni-bayreuth.de/en/team/Feulner_Thomas/icmcta_preprint.pdf#page=10}{Author manuscript, Theorem~3, p.~10}.
+
+\bibitem{GAT} D.~N. Gevorkyan, A.~M. Avetisyan and G.~A. Tigranyan,
+On the structure of codes correcting two errors in the Hamming metric
+over Galois fields, \emph{Vychislitel'naya Tekhnika}, Kuibyshev,
+\textbf{3} (1975), 19--21 (in Russian).
+
+\bibitem{Gr} M.~Grassl, Bounds on the minimum distance of linear codes
+and quantum codes, construction KPm for \([21,15,5]_4\), accessed
+22 December 2026. \url{https://www.codetables.de/BKLC/BKLC.php?q=4&n=21&k=15}.
+
+\bibitem{KP} F.~R. Kschischang and S.~Pasupathy,
+\doi{10.1109/18.119683}{Some ternary and quaternary codes and associated
+sphere packings}, \emph{IEEE Trans. Inform. Theory} \textbf{38}
+(1992), no.~2, 227--246. \printdoi{10.1109/18.119683}.
+
+\bibitem{LYFS} L.~Lu, R.~Yang, Q.~Fu and H.~Song,
+The climb problem for 4-general sets in \(\PG(n,4)\),
+\href{https://arxiv.org/abs/2610.03272v1}{arXiv:2610.03272v1} (2026).
+
+\bibitem{P} F.~Pavese,
+\doi{10.1007/s10801-025-01383-w}{On 4-general sets in finite projective
+spaces}, \emph{J. Algebraic Combin.} \textbf{61} (2025), no.~2,
+article 27. \printdoi{10.1007/s10801-025-01383-w}.
+\href{https://arxiv.org/abs/2305.13838}{arXiv:2305.13838}.
+
+\bibitem{SS} R.~Sch\"urer and W.~Ch. Schmid,
+Quaternary constacyclic codes with minimum distance 5,
+\emph{MinT}, version of 5 September 2024.
+\url{http://mint.sbg.ac.at/desc_CB4K4.html}.
+
+\bibitem{Z} Y.~Zhang,
+\doi{10.5281/zenodo.25120726}{The largest 4-general set in
+\(\PG(5,4)\) has size 21}, Zenodo (2026).
+\printdoi{10.5281/zenodo.25120726}.
+\end{thebibliography}
+\endgroup
+\end{document}

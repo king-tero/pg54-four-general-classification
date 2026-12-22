@@ -1,0 +1,21 @@
+Section  Circuits  Anchored  Extensions   Contribution
+9_0           15     21600         108        2332800
+9_4           16     11520         108        1244160
+9_6           16      5760         576        3317760
+9_14          14       840           0              0
+10_0          30     13500           0              0
+10_1          30     10800           0              0
+10_3          31     11160           0              0
+10_12         32      7200           0              0
+11_0          55      2160           0              0
+Anchored configurations meeting H0 in nine points: 6894720
+Class 0: marked refinement [9, 21], stabilizer at most 18.
+  Point orbits [3, 18]
+  72 sections with 1125 marked circuits contribute 6480000.
+  Every exterior point lies on at least 5 triple planes.
+Class 1: marked refinement [12, 21], stabilizer at most 252.
+  Point orbits [21]
+  63 sections with 1008 marked circuits contribute 414720.
+  Every exterior point lies on at least 8 triple planes.
+All anchored configurations meeting H0 in nine points accounted for. Two PΓL orbits, two PGL orbits.
+This short verification uses the retained rows. Run search.py to exhaust the cases.

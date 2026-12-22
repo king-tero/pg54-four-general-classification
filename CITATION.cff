@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper if you use the results or the programs."
+type: software
+title: "Maximum four-general sets in PG(5,4) and six-point exchanges"
+authors:
+  - family-names: "Quintero"
+    given-names: "Bernardo"
+    orcid: "https://orcid.org/0009-0001-4667-150X"
+license: Apache-2.0
+repository-code: "https://github.com/king-tero/pg54-four-general-classification"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Quintero"
+      given-names: "Bernardo"
+      orcid: "https://orcid.org/0009-0001-4667-150X"
+  title: "Maximum four-general sets in PG(5,4) and six-point exchanges"
+  year: 2026
+  month: 12
