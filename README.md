@@ -1,8 +1,11 @@
 # Maximum four-general sets in PG(5,4) and six-point exchanges
 
-[![Verify](https://github.com/king-tero/pg54-four-general-classification/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/pg54-four-general-classification/actions/workflows/verify.yml)
+[![Verify the classification](https://github.com/king-tero/pg54-four-general-classification/actions/workflows/verify.yml/badge.svg)](https://github.com/king-tero/pg54-four-general-classification/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25534489.svg)](https://doi.org/10.5281/zenodo.25534489)
 
-[Bernardo Quintero](https://orcid.org/0009-0001-4667-150X) · [Article](classification.pdf) · [LaTeX](classification.tex) · [Intersection distribution](distribution.csv)
+**Bernardo Quintero** · [ORCID: 0009-0001-4667-150X](https://orcid.org/0009-0001-4667-150X) · **DOI:** [`10.5281/zenodo.25534489`](https://doi.org/10.5281/zenodo.25534489) · **certXiv:** [certxiv:2612.00166](https://certxiv.org/abs/certxiv:2612.00166)
+
+[Article](classification.pdf) · [LaTeX](classification.tex) · [Intersection distribution](distribution.csv)
 
 How many sets of 21 points in PG(5,4) have no four in a plane? There are two up to projective equivalence. They remain distinct under field automorphisms. One is the classical constacyclic example. The other has a distinguished triangle. These are precisely the two monomial equivalence classes of linear [21,15,5] codes over GF(4).
 
